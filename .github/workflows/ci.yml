@@ -1,0 +1,15 @@
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+      - run: python example.py
+      - run: python asset_diff.py builds/before.zip builds/after.zip --expect expected.json
